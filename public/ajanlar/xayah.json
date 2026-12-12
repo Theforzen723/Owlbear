@@ -1,6 +1,12 @@
 {
  "name": "Xayah (tüyler)",
  "agent": "Xayah",
+ "art": {
+  "file": "karakterler/xayah.webp",
+  "width": 942,
+  "height": 1100,
+  "mime": "image/webp"
+ },
  "banner": {
   "file": "bannerlar/xayah.jpg",
   "width": 1400,
