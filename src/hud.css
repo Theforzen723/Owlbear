@@ -1,0 +1,34 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; pointer-events: none; user-select: none;
+  font-family: "Roboto Condensed", Roboto, "Segoe UI", sans-serif; color: #fff; }
+.score { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0;
+  background: #0f1923e6; border: 1px solid #ffffff22; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 18px #0008; animation: drop .3s ease-out both; }
+.score .side { padding: 6px 14px; font-weight: 900; font-size: 22px; min-width: 46px; text-align: center; }
+.score .us { background: #3ee0a822; color: #3ee0a8; }
+.score .them { background: #ff465522; color: #ff4655; }
+.score .mid { padding: 4px 12px; font-size: 11px; letter-spacing: .18em; color: #ffffffaa; text-align: center; line-height: 1.2; }
+.spike { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); text-align: center; animation: drop .3s ease-out both; }
+.spike .ico { font-size: 30px; filter: drop-shadow(0 0 10px #ff4655); }
+.spike .time { font-size: 46px; font-weight: 900; font-variant-numeric: tabular-nums; text-shadow: 0 0 16px #000, 0 0 2px #000; }
+.spike.low .time { color: #ff4655; animation: blink .5s steps(2) infinite; }
+.spike.paused .time { color: #f2c14e; }
+.spike .lbl { font-size: 11px; letter-spacing: .25em; color: #ffffffcc; text-shadow: 0 0 6px #000; }
+.banner { position: absolute; top: 34%; left: 0; right: 0; text-align: center; font-size: 6vh; font-weight: 900; font-style: italic;
+  letter-spacing: .08em; text-shadow: 0 0 24px #000; animation: pop .5s cubic-bezier(.2,.9,.3,1.4) both; }
+.banner.exploded { color: #ff4655; }
+.banner.defused { color: #3ee0a8; }
+.flash { position: absolute; inset: 0; background: #ff4655; animation: flash 1s ease-out both; }
+.feed { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+.kill { display: flex; align-items: center; gap: 8px; background: #0f1923e6; border: 1px solid #ffffff1f; border-left: 3px solid #ff4655;
+  padding: 6px 10px; border-radius: 4px; font-size: 14px; font-weight: 700; animation: slide .35s cubic-bezier(.2,.9,.3,1) both; }
+.kill.out { animation: fade .5s ease-in both; }
+.kill .k { color: #3ee0a8; }
+.kill .v { color: #ff4655; }
+.kill .w { font-size: 11px; color: #ffffffaa; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border: 1px solid #ffffff33; border-radius: 3px; }
+.kill .hs { font-size: 13px; }
+.kill small { color: #ffffff88; font-weight: 400; }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes slide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes fade { to { opacity: 0; transform: translateX(20px); } }
+@keyframes blink { 50% { opacity: .35; } }
+@keyframes pop { from { opacity: 0; transform: scale(1.4); } to { opacity: 1; transform: none; } }
+@keyframes flash { 0% { opacity: .55; } 100% { opacity: 0; } }

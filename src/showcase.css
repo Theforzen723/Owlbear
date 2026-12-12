@@ -1,0 +1,185 @@
+:root {
+  --accent: #ff4655;
+  --accent2: #ece8e1;
+  --ink: #0f1923;
+}
+#stage.ult { --accent: #f2c14e; --accent2: #ff4655; }
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; width: 100%; height: 100%;
+  overflow: hidden; background: transparent;
+  font-family: "Roboto Condensed", "Arial Narrow", Roboto, "Segoe UI", sans-serif;
+  pointer-events: none; user-select: none;
+}
+#stage {
+  position: fixed; inset: 0; overflow: hidden;
+  animation: shake 0.35s 0.15s both;
+}
+
+/* Karartma */
+.vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 50%, rgba(15, 25, 35, 0.35) 0%, rgba(15, 25, 35, 0.88) 70%);
+  animation: fadeIn 0.3s ease-out both;
+}
+.exit .vignette { animation: fadeOut 0.8s ease-in both; }
+
+/* Sinema şeritleri */
+.bar { position: absolute; left: 0; right: 0; height: 11vh; background: #05080c; }
+.bar.top { top: 0; animation: barTop 0.35s cubic-bezier(.2,.9,.3,1) both; }
+.bar.bottom { bottom: 0; animation: barBottom 0.35s cubic-bezier(.2,.9,.3,1) both; }
+.bar.top::after, .bar.bottom::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 3px; background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+}
+.bar.top::after { bottom: 0; }
+.bar.bottom::before { top: 0; }
+.exit .bar.top { animation: barTopOut 0.5s 0.3s ease-in both; }
+.exit .bar.bottom { animation: barBottomOut 0.5s 0.3s ease-in both; }
+
+/* Arkadaki dev harf */
+.bigkey {
+  position: absolute; right: 6vw; top: 50%;
+  transform: translateY(-50%);
+  font-size: 78vh; font-weight: 900; font-style: italic; line-height: 1;
+  color: transparent; -webkit-text-stroke: 3px var(--accent);
+  opacity: 0.22;
+  animation: keyIn 1.2s cubic-bezier(.15,.8,.3,1) both;
+}
+.exit .bigkey { animation: fadeOut 0.4s both; }
+
+/* Çapraz şeritler */
+.slash {
+  position: absolute; left: -40vw; width: 180vw;
+  transform: skewY(-8deg) translateX(-120%);
+}
+.slash.s1 { top: 38%; height: 16vh; background: var(--accent); opacity: 0.9; animation: sweep 0.55s 0.08s cubic-bezier(.6,0,.2,1) both; }
+.slash.s2 { top: 52%; height: 3vh; background: var(--accent2); animation: sweep 0.5s 0.16s cubic-bezier(.6,0,.2,1) both; }
+.slash.s3 { top: 33%; height: 1.2vh; background: #fff; animation: sweep 0.45s 0.22s cubic-bezier(.6,0,.2,1) both; }
+
+/* Hız çizgileri */
+.lines i {
+  position: absolute; right: -50vw; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9));
+  animation-name: streak; animation-timing-function: linear; animation-iteration-count: 3;
+}
+.exit .lines { opacity: 0; transition: opacity 0.2s; }
+
+/* Karakter görseli */
+.art {
+  position: absolute; right: 4vw; bottom: 0; height: 92vh; width: 55vw;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.art img { position: absolute; bottom: 0; max-height: 100%; max-width: 100%; object-fit: contain; }
+.art.is-icon { bottom: 22vh; height: 52vh; }
+.art .main {
+  filter: drop-shadow(0 0 18px var(--accent)) drop-shadow(0 0 2px #fff);
+  animation: artIn 0.7s 0.18s cubic-bezier(.12,.85,.25,1) both, float 3s 0.9s ease-in-out infinite alternate;
+}
+.art .ghost { opacity: 0; filter: saturate(0) brightness(2.2) opacity(0.6); mix-blend-mode: screen; }
+.art .g1 { animation: ghost 0.8s 0.12s ease-out both; --gx: 9vw; }
+.art .g2 { animation: ghost 0.9s 0.06s ease-out both; --gx: 18vw; }
+.exit .art .main { animation: artOut 0.55s cubic-bezier(.6,0,.9,.4) both; }
+
+/* Yazılar */
+.text {
+  position: absolute; left: 6vw; top: 50%; transform: translateY(-50%);
+  max-width: 48vw; color: #fff;
+}
+.chip {
+  display: inline-block; padding: 0.4vh 1.2vw;
+  background: var(--accent); color: var(--ink);
+  font-weight: 900; letter-spacing: 0.35em; font-size: 2.2vh;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  animation: slideIn 0.4s 0.3s cubic-bezier(.2,.9,.3,1) both;
+}
+.title {
+  position: relative; margin-top: 1.2vh;
+  font-size: 11vh; line-height: 0.95; font-weight: 900; font-style: italic;
+  text-transform: uppercase; letter-spacing: 0.02em;
+  text-shadow: 0 0 22px rgba(0,0,0,0.6);
+  animation: slideIn 0.45s 0.38s cubic-bezier(.2,.9,.3,1) both;
+}
+.title::before, .title::after {
+  content: attr(data-text); position: absolute; inset: 0;
+}
+.title::before { color: var(--accent); transform: translate(-0.4vw, 0); mix-blend-mode: screen; animation: glitch 0.9s 0.4s steps(2) 2 both; }
+.title::after { color: #27e1f5; transform: translate(0.4vw, 0); mix-blend-mode: screen; animation: glitch 0.7s 0.5s steps(2) 2 reverse both; }
+.who {
+  margin-top: 1.6vh; font-size: 3vh; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent);
+  animation: slideIn 0.45s 0.5s cubic-bezier(.2,.9,.3,1) both;
+}
+.exit .text { animation: textOut 0.45s cubic-bezier(.6,0,.9,.4) both; }
+
+/* Flaş */
+.flash { position: absolute; inset: 0; background: #fff; animation: flash 0.45s ease-out both; }
+
+.muted {
+  position: absolute; left: 50%; bottom: 13vh; transform: translateX(-50%);
+  background: rgba(0,0,0,0.75); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 13px;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes flash { 0% { opacity: 0; } 15% { opacity: 0.75; } 100% { opacity: 0; } }
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 4px); } 40% { transform: translate(7px, -5px); }
+  60% { transform: translate(-5px, -3px); } 80% { transform: translate(4px, 3px); }
+}
+@keyframes barTop { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes barBottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes barTopOut { to { transform: translateY(-100%); } }
+@keyframes barBottomOut { to { transform: translateY(100%); } }
+@keyframes keyIn { from { opacity: 0; transform: translateY(-50%) scale(1.4); } to { opacity: 0.22; transform: translateY(-50%) scale(1); } }
+@keyframes sweep {
+  0% { transform: skewY(-8deg) translateX(-120%); }
+  45% { transform: skewY(-8deg) translateX(0%); }
+  100% { transform: skewY(-8deg) translateX(120%); }
+}
+@keyframes streak { from { transform: translateX(0); } to { transform: translateX(-200vw); } }
+@keyframes artIn {
+  0% { opacity: 0; transform: translateX(35vw) scale(1.25); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes float { from { transform: translateY(0) scale(1); } to { transform: translateY(-1.2vh) scale(1.015); } }
+@keyframes ghost {
+  0% { opacity: 0; transform: translateX(calc(35vw + var(--gx))) scale(1.25); }
+  30% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateX(var(--gx)) scale(1.05); }
+}
+@keyframes artOut { to { opacity: 0; transform: translateX(-25vw) scale(0.95); filter: blur(6px); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-6vw); } to { opacity: 1; transform: translateX(0); } }
+@keyframes textOut { to { opacity: 0; transform: translateY(-50%) translateX(-10vw); } }
+@keyframes glitch {
+  0% { clip-path: inset(10% 0 70% 0); }
+  25% { clip-path: inset(60% 0 15% 0); }
+  50% { clip-path: inset(30% 0 45% 0); }
+  75% { clip-path: inset(80% 0 5% 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+
+/* Banner modu: ulti açılınca ajanın geniş banner'ı ekranı boydan boya keser */
+#stage.has-banner .bigkey { display: none; }
+.bannerwrap {
+  position: absolute; left: -4vw; right: -4vw; top: 50%; height: 60vh; transform: translateY(-50%);
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); overflow: hidden;
+  animation: bannerIn 0.6s 0.12s cubic-bezier(.12,.85,.25,1) both;
+  box-shadow: 0 0 40px #000;
+}
+.bannerwrap .bimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 12%;
+  animation: bannerZoom 3.4s 0.2s ease-out both; }
+.bannerwrap .bimg.ghost { mix-blend-mode: screen; opacity: 0; filter: saturate(0) brightness(2.5); animation: bannerFlash 0.7s 0.15s ease-out both; }
+.bannerwrap .edge { position: absolute; left: 0; right: 0; height: 4px; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+.bannerwrap .edge.top { top: 0; }
+.bannerwrap .edge.bottom { bottom: 0; }
+#stage.has-banner .text { z-index: 3; }
+#stage.has-banner .title { text-shadow: 0 0 22px #000, 0 0 4px #000; }
+.exit .bannerwrap { animation: bannerOut 0.55s cubic-bezier(.6,0,.9,.4) both; }
+@keyframes bannerIn { from { opacity: 0; transform: translate(40vw, -50%) skewX(-12deg); } to { opacity: 1; transform: translate(0, -50%); } }
+@keyframes bannerOut { to { opacity: 0; transform: translate(-40vw, -50%) skewX(10deg); } }
+@keyframes bannerZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes bannerFlash { 0% { opacity: 0.8; } 100% { opacity: 0; } }

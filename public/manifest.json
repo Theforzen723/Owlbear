@@ -1,0 +1,16 @@
+{
+  "name": "Ajan Yetenekleri",
+  "version": "2.4.0",
+  "manifest_version": 1,
+  "author": "CYN",
+  "description": "Valorant D&D: yetenek baloncukları, Tarkov tarzı can sistemi, mağaza, tur yönetimi, ulti gösterisi.",
+  "icon": "/icon.svg",
+  "background_url": "/background.html",
+  "action": {
+    "title": "Ajan Yetenekleri",
+    "icon": "/icon.svg",
+    "popover": "/index.html",
+    "height": 680,
+    "width": 460
+  }
+}

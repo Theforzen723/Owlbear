@@ -1,0 +1,71 @@
+{
+ "name": "Maskeli Ajan",
+ "agent": "Maskeli Ajan",
+ "art": {
+  "file": "karakterler/maskeli-ajan.webp",
+  "width": 488,
+  "height": 1100,
+  "mime": "image/webp"
+ },
+ "banner": {
+  "file": "bannerlar/maskeli-ajan.jpg",
+  "width": 1400,
+  "height": 620,
+  "mime": "image/jpeg"
+ },
+ "skills": [
+  {
+   "key": "C",
+   "name": "Kanlı Göz",
+   "price": 200,
+   "icon": {
+    "file": "ikonlar/maskeli-ajan-c.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "Q",
+   "name": "Zehir Şişesi",
+   "price": 250,
+   "maxCharges": 2,
+   "icon": {
+    "file": "ikonlar/maskeli-ajan-q.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   },
+   "area": {
+    "shape": "circle",
+    "size": 1.5,
+    "color": "#c4374f",
+    "turns": 2
+   }
+  },
+  {
+   "key": "E",
+   "name": "Lanetli Mermi",
+   "price": 0,
+   "icon": {
+    "file": "ikonlar/maskeli-ajan-e.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "X",
+   "name": "Kafatası Maskesi",
+   "ult": true,
+   "maxPoints": 7,
+   "showcase": true,
+   "icon": {
+    "file": "ikonlar/maskeli-ajan-x.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  }
+ ]
+}

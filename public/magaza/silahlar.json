@@ -1,0 +1,130 @@
+[
+  {
+    "id": "classic",
+    "name": "Classic",
+    "cat": "sidearm",
+    "price": 0
+  },
+  {
+    "id": "shorty",
+    "name": "Shorty",
+    "cat": "sidearm",
+    "price": 150
+  },
+  {
+    "id": "frenzy",
+    "name": "Frenzy",
+    "cat": "sidearm",
+    "price": 450
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost",
+    "cat": "sidearm",
+    "price": 500
+  },
+  {
+    "id": "bandit",
+    "name": "Bandit",
+    "cat": "sidearm",
+    "price": 600
+  },
+  {
+    "id": "sheriff",
+    "name": "Sheriff",
+    "cat": "sidearm",
+    "price": 800
+  },
+  {
+    "id": "stinger",
+    "name": "Stinger",
+    "cat": "smg",
+    "price": 950
+  },
+  {
+    "id": "spectre",
+    "name": "Spectre",
+    "cat": "smg",
+    "price": 1600
+  },
+  {
+    "id": "bucky",
+    "name": "Bucky",
+    "cat": "shotgun",
+    "price": 850
+  },
+  {
+    "id": "judge",
+    "name": "Judge",
+    "cat": "shotgun",
+    "price": 1850
+  },
+  {
+    "id": "bulldog",
+    "name": "Bulldog",
+    "cat": "rifle",
+    "price": 2050
+  },
+  {
+    "id": "guardian",
+    "name": "Guardian",
+    "cat": "rifle",
+    "price": 2250
+  },
+  {
+    "id": "phantom",
+    "name": "Phantom",
+    "cat": "rifle",
+    "price": 2900
+  },
+  {
+    "id": "vandal",
+    "name": "Vandal",
+    "cat": "rifle",
+    "price": 2900
+  },
+  {
+    "id": "marshal",
+    "name": "Marshal",
+    "cat": "sniper",
+    "price": 950
+  },
+  {
+    "id": "outlaw",
+    "name": "Outlaw",
+    "cat": "sniper",
+    "price": 2400
+  },
+  {
+    "id": "operator",
+    "name": "Operator",
+    "cat": "sniper",
+    "price": 4700
+  },
+  {
+    "id": "ares",
+    "name": "Ares",
+    "cat": "heavy",
+    "price": 1600
+  },
+  {
+    "id": "odin",
+    "name": "Odin",
+    "cat": "heavy",
+    "price": 3200
+  },
+  {
+    "id": "light",
+    "name": "Hafif kalkan",
+    "cat": "shield",
+    "price": 400,
+    "shield": true
+  },
+  {
+    "id": "heavyshield",
+    "name": "Ağır kalkan",
+    "cat": "shield",
+    "price": 1000,
+    "shield": true
+  }
+]
