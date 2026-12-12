@@ -1,5 +1,5 @@
 // Mağaza: silah, kalkan, yetenek, tıbbi malzeme; bu turun alımlarını geri satma
-import { AgentData, DEFAULT_SKILL_PRICE, SHOP_OPEN_KEY, START_CREDITS, fmt } from "../shared";
+import { visibleSkills, AgentData, DEFAULT_SKILL_PRICE, SHOP_OPEN_KEY, START_CREDITS, fmt } from "../shared";
 import { CATEGORIES, findItem, getCatalog, shieldKind } from "../catalog";
 import { MEDS, medDef } from "../health";
 import { buyMed, buyShield, buySkill, buySkillResult, buyWeapon, refund, refundable, shieldName, weaponName, EconResult } from "../econ";
@@ -60,7 +60,7 @@ function weaponsHtml(d: AgentData, canBuy: boolean, tokenId: string) {
 }
 
 function abilitiesHtml(d: AgentData, canBuy: boolean, tokenId: string) {
-  const tiles = d.skills
+  const tiles = visibleSkills(d)
     .map((s) => {
       const price = s.price ?? DEFAULT_SKILL_PRICE;
       const max = s.maxCharges ?? 1;

@@ -108,9 +108,33 @@ async function close() {
   }
 }
 
+/** Ajan adı "Phoenix" ise bannerlar/phoenix.jpg gibi bir dosya varsa ulti onunla açılır */
+const norm = (x: string) =>
+  x.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]+/g, "");
+
+async function findBanner(agent: string): Promise<string | undefined> {
+  const want = norm(agent);
+  if (!want) return undefined;
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 400);
+    const res = await fetch("/bannerlar/liste.json", { signal: ctl.signal });
+    clearTimeout(t);
+    const list: unknown = res.ok ? await res.json() : [];
+    const hit = (Array.isArray(list) ? list : []).find((f) => typeof f === "string" && norm(f.replace(/\.[^.]+$/, "")) === want);
+    return hit ? new URL(`/bannerlar/${encodeURIComponent(hit)}`, location.origin).toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 if (data) {
-  build(data);
   playSound(data, p.volume);
+  if (data.ult && !data.banner && data.agent) {
+    const b = await findBanner(data.agent);
+    if (b) data.banner = b;
+  }
+  build(data);
   setTimeout(() => {
     document.getElementById("stage")?.classList.add("exit");
     music?.fadeOut(TOTAL_MS - EXIT_AT_MS - 80);

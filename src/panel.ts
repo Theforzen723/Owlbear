@@ -7,7 +7,7 @@ import { loadCatalog } from "./catalog";
 import { isToken } from "./tokens";
 import { GMTab, PlayerTab, S, applyRoomMeta, isGM, savePrefs, setRedraw } from "./panel/state";
 import { phaseBadge, tabsHtml } from "./panel/ui";
-import { cycle, ultDelta } from "./panel/actions";
+import { swapSet, cycle, ultDelta } from "./panel/actions";
 import { changeAgents, clickAgents, renderAgents, renderTokenBox } from "./panel/view-agents";
 import { changeShop, clickShop, renderShop } from "./panel/view-shop";
 import { clickPlayer, renderMe, renderTeam } from "./panel/view-player";
@@ -107,6 +107,9 @@ async function onClick(ev: MouseEvent) {
       return;
     case "cycle":
       await cycle(ds.token ?? "", ds.skill ?? "");
+      return;
+    case "set-swap":
+      await swapSet(ds.token ?? "");
       return;
     case "ult+":
     case "ult-":

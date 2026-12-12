@@ -70,6 +70,11 @@ Klasörler: `public/ikonlar`, `public/karakterler`, `public/sesler`, `public/muz
 
 > `ikonlar/yetenek-*.png` ve `ikonlar/valorant-*.png` Riot'a ait; eklenti herkese açık yayınlanırsa çıkarılmalı.
 
+## v2.5
+- **Yeni hazır ajanlar** (Şablon → Eklentideki hazır ajanlar): Zael (Sentinel), Kuklacı (2 setli), Xayah. Hepsinin ikonu, banner'ı var; Zael ve Kuklacı'nın karakter görseli de var.
+- **Yetenek setleri:** Bir yeteneğe "Set 1 / Set 2" verilebilir. Baloncuklarda sadece aktif setin yetenekleri görünür. "⇄" işaretli yetenek kullanılınca ajan sonraki sete geçer. Baloncuk sırasının başındaki SET düğmesiyle elle de değiştirilebilir.
+- **Ajan adına göre otomatik banner:** Ajanın banner'ı atanmamışsa, `bannerlar` klasöründe ajan adıyla aynı adlı dosya (ör. `Phoenix.jpg`) ulti açılınca kendiliğinden kullanılır. Hazır gelenler: Brimstone, Chamber, Deadlock, Fade, Neon, Phoenix, Reyna, Sage, Viper.
+
 ## v2.4
 - **Bilgisayardan yükle:** İkon, karakter, banner, ses ve müzik galerilerinin en üstünde "📁 Bilgisayardan … yükle" düğmesi var. Resmi seç → eklentinin içinde kırp (sürükle, yakınlaştır, döndür, ikonlarda daire) → Owlbear'a yüklenir → açılan Owlbear penceresinde az önce yüklediğini seç, yeteneğe/ajana atanır.
 - **Ses ve müzik kırpma:** Ses dosyasını seç, başlangıç ve uzunluğu ayarla (ses en fazla 8 sn, müzik 25 sn), dinle, yükle. Owlbear sadece resim ve video sakladığı için ses, siyah ekranlı küçük bir videoya çevrilip yüklenir; çalınırken yalnızca sesi kullanılır.

@@ -1,0 +1,117 @@
+{
+ "name": "Kuklacı (2 setli)",
+ "agent": "Kuklacı",
+ "art": {
+  "file": "karakterler/kuklaci.webp",
+  "width": 695,
+  "height": 1100,
+  "mime": "image/webp"
+ },
+ "banner": {
+  "file": "bannerlar/kuklaci.jpg",
+  "width": 1400,
+  "height": 620,
+  "mime": "image/jpeg"
+ },
+ "set": 1,
+ "skills": [
+  {
+   "key": "C",
+   "name": "Entegre Klon",
+   "set": 1,
+   "price": 200,
+   "icon": {
+    "file": "ikonlar/kuklaci-s1-c.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "Q",
+   "name": "Ölen Rakip Analizi",
+   "set": 1,
+   "price": 150,
+   "icon": {
+    "file": "ikonlar/kuklaci-s1-q.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "E",
+   "name": "Çarpık Kukla",
+   "set": 1,
+   "price": 0,
+   "icon": {
+    "file": "ikonlar/kuklaci-s1-e.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "M",
+   "name": "Maske Bombası (Set 2'ye geçiş)",
+   "set": 1,
+   "swap": true,
+   "showcase": true,
+   "price": 0,
+   "icon": {
+    "file": "ikonlar/kuklaci-s1-mask.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   },
+   "area": {
+    "shape": "circle",
+    "size": 1.5,
+    "color": "#b48cff",
+    "turns": 0
+   }
+  },
+  {
+   "key": "C",
+   "name": "Fırlatma & Çekme",
+   "set": 2,
+   "price": 200,
+   "icon": {
+    "file": "ikonlar/kuklaci-s2-c.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "E",
+   "name": "Mermi Tutma & Sarsma",
+   "set": 2,
+   "price": 250,
+   "icon": {
+    "file": "ikonlar/kuklaci-s2-e.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "Z",
+   "name": "Çekim Küresi & Sersemlik",
+   "set": 2,
+   "price": 300,
+   "icon": {
+    "file": "ikonlar/kuklaci-s2-z.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   },
+   "area": {
+    "shape": "circle",
+    "size": 2.5,
+    "color": "#8b5cf6",
+    "turns": 2
+   }
+  }
+ ]
+}

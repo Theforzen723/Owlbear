@@ -1,0 +1,76 @@
+{
+ "name": "Zael (Sentinel)",
+ "agent": "Zael",
+ "art": {
+  "file": "karakterler/zael.webp",
+  "width": 669,
+  "height": 1100,
+  "mime": "image/webp"
+ },
+ "banner": {
+  "file": "bannerlar/zael.jpg",
+  "width": 1400,
+  "height": 620,
+  "mime": "image/jpeg"
+ },
+ "skills": [
+  {
+   "key": "C",
+   "name": "North Cage",
+   "price": 200,
+   "icon": {
+    "file": "ikonlar/zael-c.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   },
+   "area": {
+    "shape": "circle",
+    "size": 1.5,
+    "color": "#7fd4ff",
+    "turns": 0
+   }
+  },
+  {
+   "key": "Q",
+   "name": "Frost Eyes",
+   "price": 250,
+   "icon": {
+    "file": "ikonlar/zael-q.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   },
+   "area": {
+    "shape": "circle",
+    "size": 4,
+    "color": "#4fc3e8",
+    "turns": 3
+   }
+  },
+  {
+   "key": "E",
+   "name": "Dissapearing Act",
+   "price": 0,
+   "icon": {
+    "file": "ikonlar/zael-e.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "X",
+   "name": "Piercing Bullet",
+   "ult": true,
+   "maxPoints": 7,
+   "showcase": true,
+   "icon": {
+    "file": "ikonlar/zael-x.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  }
+ ]
+}

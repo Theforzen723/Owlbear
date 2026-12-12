@@ -61,6 +61,10 @@ function editorHtml(a: AgentRef) {
         <div class="erow2">
           <select data-field="state" ${ds}>${states}</select>
           ${extra}
+          <select data-field="set" ${ds} title="Yetenek seti: iki setli ajanlarda sadece aktif setin yetenekleri görünür">
+            ${[0, 1, 2, 3].map((n) => `<option value="${n}" ${(s.set ?? 0) === n ? "selected" : ""}>${n ? `Set ${n}` : "Her sette"}</option>`).join("")}
+          </select>
+          <label class="chk" title="Kullanılınca ajan bir sonraki sete geçer"><input type="checkbox" data-field="swap" ${ds} ${s.swap ? "checked" : ""}>⇄</label>
         </div>
         <div class="erow2 show">
           <label class="chk" title="Aktif olunca herkesin ekranında gösteri çıksın">
@@ -332,6 +336,23 @@ export function changeAgents(el: HTMLInputElement | HTMLSelectElement): boolean 
 
   if (field === "agent") {
     updateAgents([tokenId], (cur) => (cur ? { ...cur, agent: value.trim() } : cur));
+    return true;
+  }
+  if (field === "set" || field === "swap") {
+    const chk = (el as HTMLInputElement).checked;
+    updateAgents([tokenId], (cur) =>
+      cur ? { ...cur, skills: cur.skills.map((s) => {
+        if (s.id !== skillId) return s;
+        if (field === "swap") {
+          const { swap: _w, ...rest } = s;
+          return chk ? { ...rest, swap: true } : rest;
+        }
+        const n = parseInt(value) || 0;
+        const { set: _s, ...rest } = s;
+        return n ? { ...rest, set: n } : rest;
+      }) } : cur,
+    );
+    el.blur();
     return true;
   }
   if (field === "showcase") {

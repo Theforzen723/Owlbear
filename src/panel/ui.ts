@@ -1,5 +1,5 @@
 // Ortak HTML parçaları
-import { AgentData, STATE_LABEL, Skill, bubbleLabel, fmt, showTextOverIcon, ultLocked } from "../shared";
+import { activeSet, skillSets, visibleSkills, AgentData, STATE_LABEL, Skill, bubbleLabel, fmt, showTextOverIcon, ultLocked } from "../shared";
 import { Health, PARTS, PartId, partColor, statusSummary, totals } from "../health";
 import { PHASE_LABEL } from "../round";
 import { readTurn } from "../shared";
@@ -16,7 +16,13 @@ function bubbleClass(s: Skill) {
 export function bubblesHtml(a: AgentRef, opts: { interactive?: boolean; big?: boolean; ultCtl?: boolean } = {}) {
   const interactive = opts.interactive ?? canControl(a);
   const tokenId = a.t.id;
-  return a.d.skills
+  const sets = skillSets(a.d);
+  const chip = sets.length > 1
+    ? interactive
+      ? `<div class="slot"><button class="setchip" data-act="set-swap" data-token="${tokenId}" title="Yetenek setini değiştir">SET ${activeSet(a.d)}<i>⇄</i></button></div>`
+      : `<div class="slot"><div class="setchip ro">SET ${activeSet(a.d)}</div></div>`
+    : "";
+  return chip + visibleSkills(a.d)
     .map((s) => {
       const badge = (s.maxCharges ?? 1) > 1 ? `<span class="badge">${s.charges ?? s.maxCharges}</span>` : "";
       const label = bubbleLabel(s);

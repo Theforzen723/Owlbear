@@ -1,0 +1,59 @@
+{
+ "name": "Xayah (tüyler)",
+ "agent": "Xayah",
+ "banner": {
+  "file": "bannerlar/xayah.jpg",
+  "width": 1400,
+  "height": 620,
+  "mime": "image/jpeg"
+ },
+ "skills": [
+  {
+   "key": "C",
+   "name": "Deadly Plumage (pasif)",
+   "price": 0,
+   "icon": {
+    "file": "ikonlar/xayah-c.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "Q",
+   "name": "Double Feathers",
+   "price": 200,
+   "maxCharges": 2,
+   "icon": {
+    "file": "ikonlar/xayah-q.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "E",
+   "name": "Recall",
+   "price": 0,
+   "icon": {
+    "file": "ikonlar/xayah-e.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  },
+  {
+   "key": "X",
+   "name": "Bladecall",
+   "ult": true,
+   "maxPoints": 7,
+   "showcase": true,
+   "icon": {
+    "file": "ikonlar/xayah-x.png",
+    "width": 256,
+    "height": 256,
+    "mime": "image/png"
+   }
+  }
+ ]
+}

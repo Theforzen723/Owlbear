@@ -1,5 +1,5 @@
 // Baloncukların haritadaki yerleşimini hesaplar (saf matematik, SDK yok).
-import { AgentData, SkillIcon, bubbleColors, bubbleLabel, showTextOverIcon } from "./shared";
+import { visibleSkills, AgentData, SkillIcon, bubbleColors, bubbleLabel, showTextOverIcon } from "./shared";
 import { PARTS, partColor, statusSummary } from "./health";
 
 export interface TokenGeometry {
@@ -116,7 +116,7 @@ export function layoutBubbles(
   opts: LayoutOptions = {},
 ): PartDesc[] {
   const { dim = false, sizeMul = 1, showHealth = false } = opts;
-  const skills = data.skills;
+  const skills = visibleSkills(data);
   if (skills.length === 0 && !showHealth) return [];
 
   // Baloncuklar token'ın genişliğiyle orantılı: token büyüyünce baloncuklar da büyür.

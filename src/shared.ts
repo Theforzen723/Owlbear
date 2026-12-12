@@ -201,6 +201,10 @@ export interface Skill {
   /** Birden fazla şarjı olan yetenekler (ör. 2 smoke) */
   charges?: number;
   maxCharges?: number;
+  /** Yetenek setleri (ör. Kuklacı'nın Set 1 / Set 2): boşsa her sette görünür */
+  set?: number;
+  /** Kullanılınca ajanın aktif setini bir sonrakine geçirir */
+  swap?: boolean;
 }
 
 export type PurchaseKind = "weapon" | "shield" | "skill" | "med";
@@ -228,6 +232,8 @@ export interface AgentData {
   art?: SkillIcon;
   /** Ulti gösterisinde ekranı boydan boya kaplayan geniş banner */
   banner?: SkillIcon;
+  /** Birden çok yetenek seti olan ajanlarda aktif set (varsayılan 1) */
+  set?: number;
   skills: Skill[];
   credits: number;
   weapon?: string;
@@ -415,6 +421,8 @@ export function sanitizeSkill(raw: Record<string, unknown>): Skill {
       turns: clampInt(ar.turns, 0, 20, 3),
     };
   }
+  if (typeof raw.set === "number" && raw.set >= 1 && raw.set <= 4) skill.set = Math.round(raw.set);
+  if (raw.swap === true) skill.swap = true;
   if (typeof raw.price === "number" && Number.isFinite(raw.price)) skill.price = clampInt(raw.price, 0, 9999, DEFAULT_SKILL_PRICE);
   if (raw.ult === true) {
     skill.ult = true;
@@ -468,6 +476,7 @@ export function readAgent(metadata: Record<string, unknown>): AgentData | null {
     agent: typeof r.agent === "string" ? r.agent : "",
     ...(art ? { art } : {}),
     ...(banner ? { banner } : {}),
+    ...(typeof r.set === "number" && r.set >= 1 && r.set <= 4 ? { set: Math.round(r.set) } : {}),
     skills: r.skills
       .filter((s): s is Record<string, unknown> => !!s && typeof s === "object")
       .map(sanitizeSkill),
@@ -587,3 +596,31 @@ export function showTextOverIcon(s: Skill): boolean {
 }
 
 export const fmt = (n: number) => Number(n).toLocaleString("tr-TR");
+
+// ---------- Yetenek setleri ----------
+
+/** Ajanın kullandığı setlerin listesi (yoksa boş) */
+export function skillSets(d: AgentData): number[] {
+  return [...new Set(d.skills.map((s) => s.set).filter((x): x is number => typeof x === "number"))].sort((a, b) => a - b);
+}
+
+export function activeSet(d: AgentData): number {
+  const sets = skillSets(d);
+  if (!sets.length) return 1;
+  return sets.includes(d.set ?? 0) ? d.set! : sets[0];
+}
+
+/** Aktif setteki (ve setsiz) yetenekler: baloncuklarda ve oyuncu ekranında bunlar görünür */
+export function visibleSkills(d: AgentData): Skill[] {
+  const sets = skillSets(d);
+  if (!sets.length) return d.skills;
+  const cur = activeSet(d);
+  return d.skills.filter((s) => !s.set || s.set === cur);
+}
+
+export function nextSet(d: AgentData): number {
+  const sets = skillSets(d);
+  if (sets.length < 2) return activeSet(d);
+  const i = sets.indexOf(activeSet(d));
+  return sets[(i + 1) % sets.length];
+}

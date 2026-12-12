@@ -79,7 +79,7 @@ export function deleteTemplate(id: string) {
 
 /** Şablonu ajana uygula: kimlik, görsel ve yetenekler değişir; kredi, can, sahip, envanter kalır */
 export function applyTemplate(t: Template, d: AgentData): AgentData {
-  const { art: _a, banner: _b, ...rest } = d;
+  const { art: _a, banner: _b, set: _s, ...rest } = d;
   return {
     ...rest,
     agent: t.agent,
